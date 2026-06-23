@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison de Luxe | Shop Collections</title>
+  <meta name="description" content="Browse our curated collection of luxury apparel, structured leather bags, footwear, and accessories. Tailored with French artisan craftsmanship in Paris.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Helper marker to identify catalog context in app.js -->
+  <div id="shop-marker" style="display: none;"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo-link">MAISON<span class="logo-accent">.</span></a>
+      <nav class="nav-links" id="main-nav-menu">
+        <a href="index.html" class="hover-gold-rule">Home</a>
+        <a href="shop.html" class="hover-gold-rule active">Shop</a>
+        <a href="shop.html?category=apparel" class="hover-gold-rule">Apparel</a>
+        <a href="shop.html?category=bags" class="hover-gold-rule">Bags</a>
+      </nav>
+      <div class="nav-bag" id="header-bag-trigger">
+        <span class="font-label">Bag</span>
+        <span class="bag-count" id="header-bag-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-xl); padding-bottom: var(--spacing-xl);">
+    <!-- Catalog Header -->
+    <div style="margin-bottom: var(--spacing-lg); text-align: center;">
+      <span class="font-label" style="color: var(--color-secondary);">Parisian Craftsmanship</span>
+      <h1 class="font-h1" style="font-size: 3rem; margin-top: 8px;">The Collection</h1>
+    </div>
+
+    <!-- Category Filter & Sort Controls -->
+    <div class="filter-bar" id="shop-controls-bar">
+      <div class="filter-group" id="category-filter-group">
+        <button class="filter-btn active" data-category="all" id="filter-all-btn">All Pieces</button>
+        <button class="filter-btn" data-category="bags" id="filter-bags-btn">Handbags</button>
+        <button class="filter-btn" data-category="apparel" id="filter-apparel-btn">Apparel</button>
+        <button class="filter-btn" data-category="shoes" id="filter-shoes-btn">Shoes</button>
+        <button class="filter-btn" data-category="accessories" id="filter-accessories-btn">Accessories</button>
+      </div>
+      <div>
+        <label for="sort-select" class="font-label" style="color: var(--color-secondary); margin-right: 8px;">Sort By:</label>
+        <select class="sort-select" id="sort-select">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Catalog Product Grid (dynamic) -->
+    <div class="product-grid catalog-grid" id="catalog-products-container">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+  </main>
+
+  <!-- Sliding Bag Drawer Overlay -->
+  <div class="bag-overlay" id="bagOverlay">
+    <div class="bag-drawer" id="side-bag-drawer">
+      <div class="bag-header">
+        <h2 class="font-label" style="font-size: 0.8rem;">Shopping Bag (<span class="bag-count">0</span>)</h2>
+        <button class="bag-close" aria-label="Close Bag Drawer" id="bag-drawer-close-btn">&times;</button>
+      </div>
+      <!-- Scrollable list of items -->
+      <div class="bag-items-list" id="bag-drawer-items-list">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+      <!-- Sticky Footer Summary & CTA -->
+      <div class="bag-footer">
+        <div class="bag-summary-row">
+          <span class="bag-summary-label">Estimated Total</span>
+          <span class="bag-summary-price" id="drawer-total-price">$0.00</span>
+        </div>
+        <!-- Single interactive CTA in Gold for this overlay view -->
+        <a href="bag.html" class="btn-primary btn-checkout" id="drawer-checkout-button">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <span class="footer-logo">MAISON</span>
+          <p class="footer-brand-desc font-body">
+            A Parisian house designed around clean geometry, structured shapes, and harmonious high-contrast neutrals.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=apparel">Apparel</a></li>
+            <li><a href="shop.html?category=bags">Handbags</a></li>
+            <li><a href="shop.html?category=shoes">Footwear</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Bespoke Tailoring</a></li>
+            <li><a href="#">Care & Repairs</a></li>
+            <li><a href="#">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Corporate</h4>
+          <ul class="footer-links">
+            <li><a href="#">La Maison</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Relations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Maison de Luxe. All rights reserved.</p>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Handle category preset from URL search query parameter (e.g. ?category=bags)
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const cat = urlParams.get("category");
+      if (cat) {
+        const targetBtn = document.querySelector(`.filter-btn[data-category="${cat}"]`);
+        if (targetBtn) {
+          // Trigger click
+          targetBtn.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

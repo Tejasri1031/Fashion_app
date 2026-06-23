@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison de Luxe | Your Shopping Bag</title>
+  <meta name="description" content="Review items in your shopping bag, apply promo codes, and complete your simulated order checkout. Secure luxury shopping.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Helper marker to identify checkout context in app.js -->
+  <div id="checkout-marker" style="display: none;"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo-link">MAISON<span class="logo-accent">.</span></a>
+      <nav class="nav-links" id="main-nav-menu">
+        <a href="index.html" class="hover-gold-rule">Home</a>
+        <a href="shop.html" class="hover-gold-rule">Shop</a>
+        <a href="shop.html?category=apparel" class="hover-gold-rule">Apparel</a>
+        <a href="shop.html?category=bags" class="hover-gold-rule">Bags</a>
+      </nav>
+      <div class="nav-bag" id="header-bag-trigger">
+        <span class="font-label">Bag</span>
+        <span class="bag-count" id="header-bag-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-xl); padding-bottom: var(--spacing-xl);">
+    <!-- Page Header -->
+    <div style="margin-bottom: var(--spacing-xl);">
+      <h1 class="font-h1" style="font-size: 3rem;">Your Shopping Bag</h1>
+      <p class="font-caption" style="margin-top: 4px;">Review your pieces before completing your order.</p>
+    </div>
+
+    <!-- Bag & Checkout Grid -->
+    <div class="bag-page-container" id="checkout-page-grid">
+      
+      <!-- Items List Column (Left) -->
+      <div class="bag-page-list" id="bag-checkout-items-list">
+        <!-- Rendered Dynamically from app.js -->
+      </div>
+
+      <!-- Order Summary Column (Right) -->
+      <div>
+        <div class="bag-page-summary" id="checkout-summary-box">
+          <h2 class="font-label summary-title" style="font-size: 0.8rem; letter-spacing: 0.25em;">Order Summary</h2>
+          
+          <div class="summary-detail-row">
+            <span style="color: var(--color-secondary);">Subtotal</span>
+            <span id="subtotal-val">$0.00</span>
+          </div>
+
+          <div class="summary-detail-row">
+            <span style="color: var(--color-secondary);">Shipping</span>
+            <span style="color: var(--color-tertiary); font-weight: 500;">Complimentary</span>
+          </div>
+
+          <div class="summary-detail-row">
+            <span style="color: var(--color-secondary);">Duties & Taxes</span>
+            <span>Included</span>
+          </div>
+
+          <!-- Promo Code Input Form -->
+          <div style="margin: var(--spacing-sm) 0; border-top: var(--border-light); padding-top: var(--spacing-md);">
+            <label for="promo-input" class="font-label" style="display: block; margin-bottom: var(--spacing-sm);">Promotional Code</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="promo-input" placeholder="e.g. PARIS20" style="flex-grow: 1; padding: 10px; border: var(--border-thin); background: transparent; font-family: var(--font-label); font-size: 0.75rem; text-transform: uppercase;">
+              <button class="btn-secondary" style="padding: 10px 16px; min-width: auto;" id="promo-apply-btn">Apply</button>
+            </div>
+            <span class="font-caption" style="display: block; margin-top: 4px; font-size: 0.65rem;">Tip: Try code <strong>PARIS20</strong> for simulation</span>
+          </div>
+
+          <div class="summary-total-row">
+            <span class="font-label" style="font-size: 0.8rem; font-weight: 600;">Total</span>
+            <span class="font-h2" style="font-size: 1.6rem;" id="total-val">$0.00</span>
+          </div>
+
+          <!-- Single Accent CTA for Checkout Screen (Gold) -->
+          <button class="btn-primary btn-checkout" id="checkout-proceed-btn">Place Order</button>
+
+          <div style="text-align: center; margin-top: var(--spacing-sm);">
+            <p class="font-caption" style="font-size: 0.65rem;">
+              Complimentary Returns & Exchanges within 30 days. Secure checkout encryption.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Sliding Bag Drawer Overlay (Included for layout parity, though redundant on this page) -->
+  <div class="bag-overlay" id="bagOverlay">
+    <div class="bag-drawer" id="side-bag-drawer">
+      <div class="bag-header">
+        <h2 class="font-label" style="font-size: 0.8rem;">Shopping Bag (<span class="bag-count">0</span>)</h2>
+        <button class="bag-close" aria-label="Close Bag Drawer" id="bag-drawer-close-btn">&times;</button>
+      </div>
+      <div class="bag-items-list" id="bag-drawer-items-list">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="bag-footer">
+        <div class="bag-summary-row">
+          <span class="bag-summary-label">Estimated Total</span>
+          <span class="bag-summary-price" id="drawer-total-price">$0.00</span>
+        </div>
+        <a href="bag.html" class="btn-primary btn-checkout" id="drawer-checkout-button">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <span class="footer-logo">MAISON</span>
+          <p class="footer-brand-desc font-body">
+            A Parisian house designed around clean geometry, structured shapes, and harmonious high-contrast neutrals.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=apparel">Apparel</a></li>
+            <li><a href="shop.html?category=bags">Handbags</a></li>
+            <li><a href="shop.html?category=shoes">Footwear</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Bespoke Tailoring</a></li>
+            <li><a href="#">Care & Repairs</a></li>
+            <li><a href="#">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Corporate</h4>
+          <ul class="footer-links">
+            <li><a href="#">La Maison</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Relations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Maison de Luxe. All rights reserved.</p>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

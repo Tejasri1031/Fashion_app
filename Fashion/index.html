@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison de Luxe | Parisian Luxury Fashion</title>
+  <meta name="description" content="Discover Maison de Luxe, the Parisian fashion house celebrating structured tobacco brown wools, warm ivory foundations, and refined gold rules. Shop luxury handbags, coats, loafers, and scarves.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Helper marker to identify homepage context in app.js -->
+  <div id="homepage-marker" style="display: none;"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo-link">MAISON<span class="logo-accent">.</span></a>
+      <nav class="nav-links" id="main-nav-menu">
+        <a href="index.html" class="hover-gold-rule">Home</a>
+        <a href="shop.html" class="hover-gold-rule">Shop</a>
+        <a href="shop.html?category=apparel" class="hover-gold-rule">Apparel</a>
+        <a href="shop.html?category=bags" class="hover-gold-rule">Bags</a>
+      </nav>
+      <div class="nav-bag" id="header-bag-trigger">
+        <span class="font-label">Bag</span>
+        <span class="bag-count" id="header-bag-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner (Full-bleed Background Video) -->
+    <section class="hero" id="home-hero-section">
+      <!-- Fullscreen Background Video & Tint Overlay -->
+      <div class="hero-video-bg">
+        <video autoplay muted loop playsinline class="hero-video-frame" poster="assets/hero.png" id="hero-campaign-video">
+          <source src="assets/hero-video-new.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="hero-video-overlay"></div>
+      </div>
+
+      <!-- Centered Text Overlaid on Video Background -->
+      <div class="container hero-container-overlay">
+        <div class="hero-content hero-content-centered">
+          <span class="font-label hero-subtitle" style="color: var(--color-primary);">Maison de Luxe — Paris</span>
+          <h1 class="font-display hero-title">L'Automne Nordique</h1>
+          <p class="font-body hero-description" style="color: var(--color-primary);">
+            Embrace the quiet sophistication of structured tobacco wools, warm ivory silhouettes, and delicate gold lines. A collection tailored for the refined modernist.
+          </p>
+          <!-- Single primary accent action (Gold) for this page -->
+          <a href="shop.html" class="btn-primary" id="hero-cta-button">Explore Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Quote / Brand Identity -->
+    <section class="section" style="background-color: var(--color-surface); text-align: center;" id="brand-manifesto-section">
+      <div class="container" style="max-width: 800px; padding: var(--spacing-xl) 0;">
+        <span class="font-label" style="color: var(--color-tertiary); margin-bottom: var(--spacing-sm); display: block;">The Philosophy</span>
+        <h2 class="font-h1" style="margin-bottom: var(--spacing-md); line-height: 1.4;">"Simplicity is the ultimate key to true high-end luxury."</h2>
+        <p class="font-body" style="color: var(--color-secondary); font-style: italic;">
+          By allowing blank spaces and rich neutrals to guide the eye, we create a sanctuary of understated elegance. Flat color fields, precise lines, and singular accents form our architectural layout.
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="section" id="featured-collection-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="font-label">Selected Pieces</span>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <!-- Neutral link - simple secondary button styling without gold accent -->
+          <a href="shop.html" class="btn-secondary" id="view-all-featured-button">View Catalog</a>
+        </div>
+        <!-- Featured Grid loaded dynamically from app.js -->
+        <div class="product-grid featured-grid" id="featured-products-container">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="section newsletter-section" id="newsletter-subscription-section">
+      <div class="container">
+        <div class="newsletter-container">
+          <span class="font-label" style="color: var(--color-tertiary);">Stay Connected</span>
+          <h2 class="font-h1">Join the Club</h2>
+          <p class="font-body" style="color: var(--color-secondary);">
+            Receive exclusive early access to seasonal campaigns, editorial collections, and boutique launches.
+          </p>
+          <form class="newsletter-form" id="newsletter-signup-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required id="newsletter-email-input">
+            <button type="submit" class="newsletter-btn" id="newsletter-submit-button">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sliding Bag Drawer Overlay -->
+  <div class="bag-overlay" id="bagOverlay">
+    <div class="bag-drawer" id="side-bag-drawer">
+      <div class="bag-header">
+        <h2 class="font-label" style="font-size: 0.8rem;">Shopping Bag (<span class="bag-count">0</span>)</h2>
+        <button class="bag-close" aria-label="Close Bag Drawer" id="bag-drawer-close-btn">&times;</button>
+      </div>
+      <!-- Scrollable list of items -->
+      <div class="bag-items-list" id="bag-drawer-items-list">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+      <!-- Sticky Footer Summary & CTA -->
+      <div class="bag-footer">
+        <div class="bag-summary-row">
+          <span class="bag-summary-label">Estimated Total</span>
+          <span class="bag-summary-price" id="drawer-total-price">$0.00</span>
+        </div>
+        <!-- Single interactive CTA in Gold for this overlay view -->
+        <a href="bag.html" class="btn-primary btn-checkout" id="drawer-checkout-button">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <span class="footer-logo">MAISON</span>
+          <p class="footer-brand-desc font-body">
+            A Parisian house designed around clean geometry, structured shapes, and harmonious high-contrast neutrals.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=apparel">Apparel</a></li>
+            <li><a href="shop.html?category=bags">Handbags</a></li>
+            <li><a href="shop.html?category=shoes">Footwear</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Bespoke Tailoring</a></li>
+            <li><a href="#">Care & Repairs</a></li>
+            <li><a href="#">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Corporate</h4>
+          <ul class="footer-links">
+            <li><a href="#">La Maison</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Relations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Maison de Luxe. All rights reserved.</p>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

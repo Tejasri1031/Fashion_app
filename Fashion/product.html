@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison de Luxe | Product Details</title>
+  <meta name="description" content="View product specifications, materials, sizing, and origin details. Tailored to perfection for the ultimate luxury fashion experience.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Helper marker to identify product details context in app.js -->
+  <div id="product-detail-marker" style="display: none;"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo-link">MAISON<span class="logo-accent">.</span></a>
+      <nav class="nav-links" id="main-nav-menu">
+        <a href="index.html" class="hover-gold-rule">Home</a>
+        <a href="shop.html" class="hover-gold-rule">Shop</a>
+        <a href="shop.html?category=apparel" class="hover-gold-rule">Apparel</a>
+        <a href="shop.html?category=bags" class="hover-gold-rule">Bags</a>
+      </nav>
+      <div class="nav-bag" id="header-bag-trigger">
+        <span class="font-label">Bag</span>
+        <span class="bag-count" id="header-bag-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-lg); padding-bottom: var(--spacing-xl);">
+    <!-- Breadcrumb Navigation -->
+    <nav style="margin-bottom: var(--spacing-lg); font-size: 0.8rem; color: var(--color-secondary);" aria-label="Breadcrumb" id="product-breadcrumb">
+      <a href="index.html" style="color: var(--color-secondary);">Home</a> / 
+      <a href="shop.html" style="color: var(--color-secondary);">Shop</a> / 
+      <a href="#" style="color: var(--color-secondary); text-transform: uppercase;" id="product-detail-category">Bags</a> / 
+      <span style="color: var(--color-primary);" id="product-detail-breadcrumb">Alma PM Leather Handbag</span>
+    </nav>
+
+    <!-- Main Product Showcase Grid -->
+    <div class="product-showcase" id="product-details-showcase">
+      
+      <!-- Gallery Column (Left) -->
+      <div class="gallery-container" id="product-gallery">
+        <div class="main-image-wrapper">
+          <img src="assets/product-bag.png" alt="Product Main Image" class="main-image" id="product-detail-main-img">
+        </div>
+        <div class="thumbnail-row" id="product-detail-thumbnails">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- Information Column (Right) -->
+      <div class="detail-info" id="product-info-panel">
+        <div class="detail-header">
+          <span class="font-label" style="color: var(--color-secondary);" id="product-detail-origin">Maison de Luxe Paris</span>
+          <h1 class="font-h1" id="product-detail-title">Alma PM Leather Handbag</h1>
+          <div class="detail-price" id="product-detail-price">$2,450.00</div>
+        </div>
+
+        <p class="font-body detail-description" id="product-detail-description">
+          An elegant handbag crafted from rich grained cowhide leather, featuring hand-stitched details, golden hardware, and an iconic structured silhouette that embodies Paris elegance.
+        </p>
+
+        <!-- Sizing Selector Section -->
+        <div class="selector-section">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <span class="font-label">Select Size</span>
+            <a href="#" style="font-size: 0.75rem; text-decoration: underline; color: var(--color-secondary);" onclick="alert('Standard international sizing applies. Please contact concierge support for precise measurements.')">Sizing Guide</a>
+          </div>
+          <div class="size-grid" id="product-detail-sizes">
+            <!-- Dynamic button sizes rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Add to Bag Action (Single Accent Button Rule) -->
+        <div class="action-box">
+          <button class="btn-primary btn-add-bag" id="btn-add-to-bag">Add to Shopping Bag</button>
+        </div>
+
+        <!-- Details Accordions -->
+        <div class="accordions" id="product-accordion-details">
+          <div class="accordion-item active">
+            <button class="accordion-trigger">
+              <span class="accordion-title">Specifications & Care</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <ul style="padding-left: var(--spacing-md); margin-top: 8px;" id="product-detail-specs">
+                <!-- Bullet specifications rendered by app.js -->
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              <span class="accordion-title">Complimentary Delivery</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Maison de Luxe offers complimentary green carbon-neutral shipping on all orders over $500.</p>
+              <p style="margin-top: var(--spacing-sm);">Standard deliveries arrive in 3-5 business days in our signature luxury presentation box. Express courier overnight delivery is available at checkout.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              <span class="accordion-title">Returns & Exchanges</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>We hope you are delighted with your purchase. If not, returns or exchanges may be requested within 30 days of delivery.</p>
+              <p style="margin-top: var(--spacing-sm);">Items must be returned in their original condition, unused, with all boutique tags and luxury boxes intact.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Sliding Bag Drawer Overlay -->
+  <div class="bag-overlay" id="bagOverlay">
+    <div class="bag-drawer" id="side-bag-drawer">
+      <div class="bag-header">
+        <h2 class="font-label" style="font-size: 0.8rem;">Shopping Bag (<span class="bag-count">0</span>)</h2>
+        <button class="bag-close" aria-label="Close Bag Drawer" id="bag-drawer-close-btn">&times;</button>
+      </div>
+      <!-- Scrollable list of items -->
+      <div class="bag-items-list" id="bag-drawer-items-list">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+      <!-- Sticky Footer Summary & CTA -->
+      <div class="bag-footer">
+        <div class="bag-summary-row">
+          <span class="bag-summary-label">Estimated Total</span>
+          <span class="bag-summary-price" id="drawer-total-price">$0.00</span>
+        </div>
+        <!-- Single interactive CTA in Gold for this overlay view -->
+        <a href="bag.html" class="btn-primary btn-checkout" id="drawer-checkout-button">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <span class="footer-logo">MAISON</span>
+          <p class="footer-brand-desc font-body">
+            A Parisian house designed around clean geometry, structured shapes, and harmonious high-contrast neutrals.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=apparel">Apparel</a></li>
+            <li><a href="shop.html?category=bags">Handbags</a></li>
+            <li><a href="shop.html?category=shoes">Footwear</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Bespoke Tailoring</a></li>
+            <li><a href="#">Care & Repairs</a></li>
+            <li><a href="#">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Corporate</h4>
+          <ul class="footer-links">
+            <li><a href="#">La Maison</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Relations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Maison de Luxe. All rights reserved.</p>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
